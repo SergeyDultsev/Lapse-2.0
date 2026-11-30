@@ -1,70 +1,27 @@
 import type { IUser } from "@modules/users/model/IUser.ts";
-import type {IResponse} from "@shared/IResponse.ts";
+import type { IResponse } from "@shared/interfaces/IResponse.ts";
+import { apiFetch } from "@shared/api/api-client.ts";
 
-// TODO: Сделать кастомный FETCH
 export const useUserApi = () => {
 
-    const getUserById = async (userId: string) => {
-        const baseUrl = import.meta.env.VITE_API_URL;
-
-        const response  = await fetch(`${baseUrl}/users/${userId}`, {
-            method: "GET",
-            mode: "cors",
-            credentials: "include",
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const user: IResponse<IUser> = await response.json();
-
-        return user.data;
-    }
+    const getUserById = async (userId: string) =>
+        await apiFetch<IResponse<IUser>>(`/users/${userId}`, { method: 'GET' });
 
     const getRecommendation = async (userId?: string | null, signal?: AbortSignal) => {
-        const baseUrl = import.meta.env.VITE_API_URL;
         const url = userId
-            ? `${baseUrl}/users/recommendation/${userId}`
-            : `${baseUrl}/users/recommendation`;
+            ? `/users/recommendation/${userId}`
+            : `/users/recommendation`;
 
-        const response  = await fetch(url, {
-            method: "GET",
-            mode: "cors",
-            credentials: "include",
-            signal: signal,
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const users: IResponse<IUser[]> = await response.json();
-
-        return users.data;
+        return await apiFetch<IResponse<IUser>>(`${url}`, { method: 'GET', signal });
     }
 
-    const getSearch = async (query: string, signal?: AbortSignal) => {
-        const baseUrl = import.meta.env.VITE_API_URL;
 
+    const getSearch = async (query: string, signal?: AbortSignal) => {
         const params = new URLSearchParams({
             search: query,
         });
 
-        const response = await fetch(`${baseUrl}/users?${params.toString()}`, {
-            method: "GET",
-            mode: "cors",
-            credentials: "include",
-            signal: signal,
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const users: IResponse<IUser[]> = await response.json();
-
-        return users.data;
+        await apiFetch<IResponse<IUser>>(`/users?${params.toString()}`, { method: 'GET', signal });
     }
 
     return {
