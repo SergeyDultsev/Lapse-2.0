@@ -4,7 +4,7 @@ interface IApiFetchOptions extends RequestInit{
     skipAuthRetry?: boolean
 }
 
-let refreshPromise: Promise<boolean | null> = null;
+let refreshPromise: Promise<boolean>  | null  = null;
 
 export const apiFetch = async <T>(
     path: string,
