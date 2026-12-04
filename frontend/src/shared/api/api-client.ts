@@ -4,6 +4,8 @@ interface IApiFetchOptions extends RequestInit{
     skipAuthRetry?: boolean
 }
 
+let refreshPromise: Promise<boolean | null> = null;
+
 export const apiFetch = async <T>(
     path: string,
     options: IApiFetchOptions = {}
@@ -18,11 +20,12 @@ export const apiFetch = async <T>(
             'Content-Type': 'application/json',
             ...headers,
         },
+        credentials: "include",
         body: body ? JSON.stringify(body) : undefined,
     })
 
     if (response.status === 401 && !skipAuthRetry) {
-        const refresh = await refreshSession();
+        const refresh = await ensureRefreshed();
 
         if (refresh) {
             return apiFetch<T>(path, { ...options, skipAuthRetry: true, ...rest });
@@ -50,7 +53,15 @@ const refreshSession = async () => {
         credentials: "include",
     });
 
-    if (response.ok) {
-        return await response.json();
+    return response.ok;
+}
+
+const ensureRefreshed = (): Promise<boolean> => {
+    if (!refreshPromise) {
+        refreshPromise = refreshSession().finally(() => {
+            refreshPromise = null;
+        });
     }
+
+    return refreshPromise;
 }
