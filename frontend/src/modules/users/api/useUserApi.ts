@@ -21,7 +21,7 @@ export const useUserApi = () => {
             search: query,
         });
 
-        await apiFetch<IResponse<IUser>>(`/users?${params.toString()}`, { method: 'GET', signal });
+        return await apiFetch<IResponse<IUser>>(`/users?${params.toString()}`, { method: 'GET', signal });
     }
 
     return {
