@@ -1,22 +1,49 @@
-import { Controller, Get, Post, Param } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+  Param,
+  UseGuards,
+} from '@nestjs/common';
 import { FollowService } from './follow.service';
+import { JwtRefreshGuard } from "@resources/auth/guards/jwt-refresh.guard";
 
 @Controller('follow')
 export class FollowController {
   constructor(private readonly followService: FollowService) {}
 
-  // TODO: Сделать targetId
   @Post()
-  create(@Param('id') userId: string) {
-    return this.followService.changeFollowed(userId);
+  @UseGuards(JwtRefreshGuard)
+  @HttpCode(HttpStatus.CREATED)
+  create(
+      @Param('id') userId: string,
+      @Body() targetId: string,
+  ) {
+    return this.followService.changeFollowed(userId, targetId);
   }
 
-  @Get(':id')
+  @Post()
+  @UseGuards(JwtRefreshGuard)
+  @HttpCode(HttpStatus.OK)
+  delete(
+      @Param('id') targetId: string,
+  ) {
+    return this.followService.removeSubscriptions(targetId);
+  }
+
+  @Get(':id/followers')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtRefreshGuard)
   findFollowers(@Param('id') userId: string) {
     return this.followService.getFollowers(userId);
   }
 
-  @Get(':id')
+  @Get(':id/subscriptions')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtRefreshGuard)
   findSubscriptions(@Param('id') userId: string) {
     return this.followService.getSubscriptions(userId);
   }

@@ -1,21 +1,45 @@
-import { Injectable } from '@nestjs/common';
+import {
+  Injectable,
+} from '@nestjs/common';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { UserEntity } from '@resources/user/entites/user.entity';
+import { UserService } from "@resources/user/user.service";
 
 @Injectable()
 export class FollowService {
+  constructor(
+      @InjectRepository(UserEntity)
+      private userRepository: Repository<UserEntity>,
+      private userService: UserService,
+  ) {}
 
   /**
-   * Возвращает пользователей на кого подписан.
+   * Возвращает пользователя на кого подписан.
    *
    * @param userId
    * @param targetId
    *
-   * @returns Коллекцию сериализованных пользователей
+   * @returns Новая подписка - пользователь
    */
   changeFollowed(
       userId: string,
       targetId: string,
   ) {
     return 'This action adds a new follow';
+  }
+
+  /**
+   * Удаляет пользователя из подписок.
+   *
+   * @param targetId
+   *
+   * @returns Удаленный пользователь
+   */
+  removeSubscriptions(
+      targetId: string,
+  ) {
+    return 'This action delete a follow';
   }
 
   /**
