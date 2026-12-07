@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { FollowService } from './follow.service';
-import { JwtRefreshGuard } from "@resources/auth/guards/jwt-refresh.guard";
+import { JwtRefreshGuard } from '@resources/auth/guards/jwt-refresh.guard';
 
 @Controller('follow')
 export class FollowController {
@@ -18,20 +18,15 @@ export class FollowController {
   @Post()
   @UseGuards(JwtRefreshGuard)
   @HttpCode(HttpStatus.CREATED)
-  create(
-      @Param('id') userId: string,
-      @Body() targetId: string,
-  ) {
+  create(@Param('id') userId: string, @Body() targetId: string) {
     return this.followService.changeFollowed(userId, targetId);
   }
 
   @Post()
   @UseGuards(JwtRefreshGuard)
   @HttpCode(HttpStatus.OK)
-  delete(
-      @Param('id') targetId: string,
-  ) {
-    return this.followService.removeSubscriptions(targetId);
+  delete(@Param('id') userId: string, @Body() targetId: string) {
+    return this.followService.removeSubscriptions(userId, targetId);
   }
 
   @Get(':id/followers')

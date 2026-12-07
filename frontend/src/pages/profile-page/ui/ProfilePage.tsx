@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { ProfileBar } from "@modules/users/components/profile-bar/ui/ProfileBar.tsx";
+import { ProfileBar } from "@components/profile-bar/ui/ProfileBar.tsx";
 import { useUser } from "@modules/users/model/user.queries.ts";
 import {useParams} from "react-router";
 

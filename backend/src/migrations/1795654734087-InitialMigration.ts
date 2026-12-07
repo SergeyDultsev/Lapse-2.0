@@ -1,10 +1,10 @@
-import { MigrationInterface, QueryRunner } from "typeorm";
+import { MigrationInterface, QueryRunner } from 'typeorm';
 
 export class InitialMigration1795654734087 implements MigrationInterface {
-    name = 'InitialMigration1795654734087'
+  name = 'InitialMigration1795654734087';
 
-    public async up(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             CREATE TABLE "user_entity" (
                 "userId" uuid NOT NULL DEFAULT uuid_generate_v4(),
                 "username" character varying NOT NULL,
@@ -22,12 +22,11 @@ export class InitialMigration1795654734087 implements MigrationInterface {
                 CONSTRAINT "PK_fa501a26ccfaded22ce966337e9" PRIMARY KEY ("userId")
             )
         `);
-    }
+  }
 
-    public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async down(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             DROP TABLE "user_entity"
         `);
-    }
-
+  }
 }
