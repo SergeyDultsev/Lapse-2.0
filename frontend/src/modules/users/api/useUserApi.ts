@@ -8,7 +8,7 @@ export const useUserApi = () => {
         await apiFetch<IResponse<IUser>>(`/users/${userId}`, { method: 'GET' });
 
     const getRecommendation = async (signal?: AbortSignal) =>
-        await apiFetch<IResponse<IUser>>('/users/recommendatio', { method: 'GET', signal });
+        await apiFetch<IResponse<IUser>>('/users/recommendation', { method: 'GET', signal });
 
     const getSearch = async (query: string, signal?: AbortSignal) => {
         const params = new URLSearchParams({
