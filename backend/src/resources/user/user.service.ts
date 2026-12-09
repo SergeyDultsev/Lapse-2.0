@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { ILike, Repository } from 'typeorm';
 import { UserEntity } from '@resources/user/entites/user.entity';
 import { QueryDto } from '@/common/dto/query-dto';
+import { UpdateDto } from '@resources/user/dto/update.dto';
 
 @Injectable()
 export class UserService {
@@ -48,13 +49,13 @@ export class UserService {
   }
 
   /**
-   * Возвращает рекомендуемых пользователей.
+   * Возвращает пользователей.
    *
    * @param query параметры запросы
    *
    * @returns Коллекцию сериализованных пользователей
    */
-  async getUsersSearch(query: QueryDto) {
+  async getUsers(query: QueryDto) {
     const search = query.search?.trim();
 
     if (!search) {
@@ -69,6 +70,30 @@ export class UserService {
     });
 
     return this.sanitizeUsers(users);
+  }
+
+  /**
+   * Изменяет и возращает авторизированного пользователей.
+   *
+   * @param userId индикатор редактируемого пользователя
+   * @param updData новые данные
+   *
+   * @returns Коллекцию сериализованных пользователей
+   */
+  async updateUser(userId: string, updData: UpdateDto) {
+    const user = await this.userRepository.findOne({
+      where: { userId },
+    });
+
+    if (!user) {
+      throw new HttpException('User not found.', HttpStatus.NOT_FOUND);
+    }
+
+    this.userRepository.merge(user, updData);
+
+    const updUser = await this.userRepository.save(updData);
+
+    return this.sanitizeUser(updUser);
   }
 
   /**

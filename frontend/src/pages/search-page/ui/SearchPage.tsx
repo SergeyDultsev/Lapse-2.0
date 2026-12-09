@@ -11,14 +11,15 @@ import type { IUser } from "@modules/users/model/IUser.ts";
 
 export const SearchPage: FC = () => {
     const [debouncedSearch, setDebouncedSearch] = useState<string>('');
+    const [entityChoise, setEntityChoise] = useState<'user' | 'post'>('user');
 
     const navigate = useNavigate();
 
-    const updateDebouncedSearch  = useDebounce((q: string) => {
+    const updateDebouncedSearch= useDebounce((q: string) => {
         setDebouncedSearch(q);
     });
 
-    const handleSearch = (val: string) => {
+    const handleSearch= (val: string) => {
         updateDebouncedSearch(val);
     }
 
@@ -67,12 +68,16 @@ export const SearchPage: FC = () => {
                     <UIButton
                         size={'sm'}
                         variant={'primary'}
+                        isActive={entityChoise === 'user'}
+                        onClick={() => setEntityChoise('user')}
                     >
                         Пользователи
                     </UIButton>
                     <UIButton
                         size={'sm'}
                         variant={'primary'}
+                        isActive={entityChoise === 'post'}
+                        onClick={() => setEntityChoise('post')}
                     >
                         Посты
                     </UIButton>

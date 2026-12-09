@@ -1,22 +1,7 @@
-'use client';
-
-import type { FC, ReactNode} from 'react';
+import type { FC } from 'react';
 import classNames from 'classnames';
-
-export type tButtonVariant = 'primary' | 'danger' | 'success';
-export type tButtonType = 'button' | 'submit' | 'reset';
-export type tButtonSize = 'sm' | 'md' | 'lg';
-
-export interface IButtonProps  {
-    children: ReactNode;
-    size?: tButtonSize;
-    variant?: tButtonVariant;
-    className?: string;
-    onClick?: () => void;
-    type?: tButtonType;
-}
-
 import styles from './UIButton.module.scss';
+import type { IButtonProps } from "@shared/ui/ui-button/interfaces/IButton.ts";
 
 export const UIButton: FC<IButtonProps > = (
     {
@@ -26,6 +11,9 @@ export const UIButton: FC<IButtonProps > = (
         variant,
         onClick,
         type = 'button',
+        isDisabled,
+        isLoading,
+        isActive,
     }) => {
 
     return (
@@ -34,10 +22,16 @@ export const UIButton: FC<IButtonProps > = (
                 styles['ui-button'],
                 styles[`ui-button__${size}`],
                 styles[`ui-button__${variant}`],
+                {
+                    [styles['ui-button__disabled']]: isDisabled || isLoading,
+                    [styles['ui-button__active']]: isActive,
+                    [styles['ui-button__loading']]: isLoading,
+                },
                 className
             )}
             onClick={onClick}
             type={type}
+            disabled={isDisabled || isLoading}
         >
             {children}
         </button>

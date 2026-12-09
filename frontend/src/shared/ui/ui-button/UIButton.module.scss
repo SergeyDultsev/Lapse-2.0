@@ -34,6 +34,16 @@
     }
   }
 
+  &__disabled {
+    background-color: var(--bg-secondary);
+    cursor: not-allowed;
+  }
+
+  &__active {
+    color: var(--accent-primary);
+    background: none;
+  }
+
   &__danger {
     color: var(--error-color);
     border: 1px solid var(--error-color);

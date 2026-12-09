@@ -5,32 +5,39 @@ import {
   HttpStatus,
   Param,
   Query,
+  Patch,
+  UseGuards,
+  Req,
+  Body,
 } from '@nestjs/common';
 import { UserService } from '@resources/user/user.service';
 import { QueryDto } from '@common/dto/query-dto';
+import { UpdateDto } from '@resources/user/dto/update.dto';
+import { JwtGuard } from '@resources/auth/guards/jwt.guard';
+import { JwtPayload } from '@resources/auth/strategies/jwt.strategy';
 
 @Controller('users')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  // TODO: Доделать
   @Get()
   @HttpCode(200)
-  async usersSearch(@Query() query: QueryDto) {
-    const users = await this.userService.getUsersSearch(query);
+  async findAll(@Query() query: QueryDto) {
+    const users = await this.userService.getUsers(query);
 
     return {
       data: users,
-      message: 'Users by query',
+      message: 'Users',
       statusCode: HttpStatus.OK,
     };
   }
 
-  // TODO: Доделать
-  @Get(['/recommendation', '/recommendation/:id'])
+  @Get(['/recommendation'])
   @HttpCode(200)
-  async usersRecommendation(@Param('id') id: string) {
-    const users = await this.userService.getUsersRecommendation(id ?? null);
+  async usersRecommendation(@Req() req: Request & { user: JwtPayload }) {
+    const users = await this.userService.getUsersRecommendation(
+      req.user.userId ?? null,
+    );
 
     return {
       data: users,
@@ -41,12 +48,28 @@ export class UserController {
 
   @Get(':id')
   @HttpCode(200)
-  async findUserById(@Param('id') id: string) {
+  async findOne(@Param('id') id: string) {
     const user = await this.userService.getUser(id);
 
     return {
       data: user,
       message: `User ${user.username} with id ${id}`,
+      statusCode: HttpStatus.OK,
+    };
+  }
+
+  @Patch()
+  @UseGuards(JwtGuard)
+  @HttpCode(200)
+  async update(
+    @Req() req: Request & { user: JwtPayload },
+    @Body() updData: UpdateDto,
+  ) {
+    const user = await this.userService.updateUser(req.user.userId, updData);
+
+    return {
+      data: user,
+      message: `User successful update`,
       statusCode: HttpStatus.OK,
     };
   }

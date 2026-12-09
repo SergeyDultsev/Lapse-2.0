@@ -1,23 +1,9 @@
-'use client';
-
 import { type FC } from 'react';
 import styles from './UIInput.module.scss';
 import classNames from 'classnames';
+import type { IInput } from "@shared/ui/ui-input/interfaces/IInput.ts";
 
-type tInputTextType = 'text' | 'email' | 'password' | 'url' | 'search'
-
-export interface IInputBase {
-    placeholder: string
-    typeInput?: 'base' | 'auth' | 'search'
-    type: tInputTextType
-    className?: string
-    required?: boolean
-    name?: string
-    value?: string | number
-    onChange?: (name: string, value: string | number) => void
-}
-
-export const UIInput: FC<IInputBase> = (
+export const UIInput: FC<IInput> = (
     {
         placeholder,
         typeInput,
