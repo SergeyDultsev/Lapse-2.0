@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { authKey } from './auth.key';
 import { useAuthApi } from "@modules/auth/api/useAuthApi.ts";
+import { useNavigate } from "react-router";
 
 export const useLogin = () => {
     const queryClient = useQueryClient();
@@ -34,6 +35,7 @@ export const useRegister  = () => {
 
 export const useLogout = () => {
     const queryClient = useQueryClient();
+    const navigate = useNavigate();
 
     const { logout } = useAuthApi();
 
@@ -41,6 +43,7 @@ export const useLogout = () => {
         mutationFn: logout,
         onSuccess: () => {
             queryClient.clear();
+            navigate('/');
         },
     });
 };

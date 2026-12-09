@@ -45,13 +45,15 @@
   }
 
   &__danger {
-    color: var(--error-color);
+    color: #FFFFFF;
+    background-color: var(--error-color);
     border: 1px solid var(--error-color);
 
     &:hover {
       cursor: pointer;
-      color: #FFFFFF;
-      background-color: var(--error-color);
+      color: var(--error-color);
+      border: 1px solid var(--error-color);
+      background-color: #FFFFFF;
       transition: all .2s ease-in-out;
     }
   }
