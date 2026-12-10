@@ -4,12 +4,15 @@ import { ILike, Repository } from 'typeorm';
 import { UserEntity } from '@resources/user/entites/user.entity';
 import { QueryDto } from '@/common/dto/query-dto';
 import { UpdateDto } from '@resources/user/dto/update.dto';
+import { AuthService } from '@resources/auth/auth.service';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UserService {
   constructor(
     @InjectRepository(UserEntity)
     private userRepository: Repository<UserEntity>,
+    private authService: AuthService,
   ) {}
 
   /**
@@ -17,7 +20,7 @@ export class UserService {
    *
    * @param userId Идентификатор пользователя
    *
-   * @returns Сериализованного пользователя
+   * @returns Сериализованный пользователь
    *
    * @throws HttpException 404 — пользователь не найден
    */
@@ -73,12 +76,14 @@ export class UserService {
   }
 
   /**
-   * Изменяет и возращает авторизированного пользователей.
+   * Изменяет и возращает авторизированного пользователя.
    *
    * @param userId индикатор редактируемого пользователя
    * @param updData новые данные
    *
-   * @returns Коллекцию сериализованных пользователей
+   * @returns Сериализованный пользователь
+   *
+   * @throws HttpException 404 — пользователь не найден
    */
   async updateUser(userId: string, updData: UpdateDto) {
     const user = await this.userRepository.findOne({
@@ -89,11 +94,39 @@ export class UserService {
       throw new HttpException('User not found.', HttpStatus.NOT_FOUND);
     }
 
-    this.userRepository.merge(user, updData);
+    const updatedUser = { ...updData };
 
-    const updUser = await this.userRepository.save(updData);
+    if (updatedUser.password) {
+      updatedUser.password = await bcrypt.hash(updatedUser.password, 10);
+    }
 
-    return this.sanitizeUser(updUser);
+    this.userRepository.merge(user, updatedUser);
+
+    return this.sanitizeUser(user);
+  }
+
+  /**
+   * Удаляет и возращает авторизированного пользователя.
+   *
+   * @param userId индикатор редактируемого пользователя
+   *
+   * @returns Сериализованный пользователь
+   *
+   * @throws HttpException 404 — пользователь не найден
+   */
+  async deleteUser(userId: string) {
+    const user = await this.userRepository.findOne({
+      where: { userId },
+    });
+
+    if (!user) {
+      throw new HttpException('User not found.', HttpStatus.NOT_FOUND);
+    }
+
+    await this.authService.logout(userId);
+    await this.userRepository.delete(userId);
+
+    return this.sanitizeUser(user);
   }
 
   /**

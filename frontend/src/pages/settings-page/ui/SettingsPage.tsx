@@ -2,13 +2,18 @@ import type { FC } from "react";
 import { useMe } from "@modules/auth/model/auth.queries.ts";
 import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
 import { createSettingsBarItems } from "@/pages/settings-page/config/settings.config.ts";
+import { useUser } from "@modules/users/hooks/useUser.ts";
 
 import styles from './SettingsPage.module.scss'
 
 export const SettingsPage: FC = () => {
     const { data: me } = useMe();
 
-    const settingItems = createSettingsBarItems(me ?? null);
+    const { deleteUser } = useUser();
+
+    const settingItems = createSettingsBarItems(me ?? null, {
+        deleteUser
+    });
 
     return (
         <main className="main">
@@ -34,7 +39,7 @@ export const SettingsPage: FC = () => {
                                 variant={item.buttonVariant}
                                 type={item.buttonType}
                                 size={item.buttonSize}
-                                onClick={item.action}
+                                onClick={item.onClick}
                             >
                                 {item.buttonText}
                             </UIButton>

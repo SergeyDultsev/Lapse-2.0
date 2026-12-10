@@ -9,6 +9,7 @@ import {
   UseGuards,
   Req,
   Body,
+  Delete,
 } from '@nestjs/common';
 import { UserService } from '@resources/user/user.service';
 import { QueryDto } from '@common/dto/query-dto';
@@ -32,20 +33,6 @@ export class UserController {
     };
   }
 
-  @Get(['/recommendation'])
-  @HttpCode(200)
-  async usersRecommendation(@Req() req: Request & { user: JwtPayload }) {
-    const users = await this.userService.getUsersRecommendation(
-      req.user.userId ?? null,
-    );
-
-    return {
-      data: users,
-      message: 'Users recommendation',
-      statusCode: HttpStatus.OK,
-    };
-  }
-
   @Get(':id')
   @HttpCode(200)
   async findOne(@Param('id') id: string) {
@@ -58,7 +45,7 @@ export class UserController {
     };
   }
 
-  @Patch()
+  @Patch('/update')
   @UseGuards(JwtGuard)
   @HttpCode(200)
   async update(
@@ -70,6 +57,34 @@ export class UserController {
     return {
       data: user,
       message: `User successful update`,
+      statusCode: HttpStatus.OK,
+    };
+  }
+
+  @Delete('/delete')
+  @UseGuards(JwtGuard)
+  @HttpCode(200)
+  async delete(@Req() req: Request & { user: JwtPayload }) {
+    const user = await this.userService.deleteUser(req.user.userId);
+
+    return {
+      data: user,
+      message: `User successful delete`,
+      statusCode: HttpStatus.OK,
+    };
+  }
+
+  @Get(['/recommendation'])
+  @UseGuards(JwtGuard)
+  @HttpCode(200)
+  async usersRecommendation(@Req() req: Request & { user: JwtPayload }) {
+    const users = await this.userService.getUsersRecommendation(
+      req.user.userId ?? null,
+    );
+
+    return {
+      data: users,
+      message: 'Users recommendation',
       statusCode: HttpStatus.OK,
     };
   }

@@ -18,9 +18,13 @@ export const useUserApi = () => {
         return await apiFetch<IResponse<IUser>>(`/users?${params.toString()}`, { method: 'GET', signal });
     }
 
+    const deleteUser = async () =>
+        await apiFetch<IResponse<IUser>>(`/users/delete`, { method: 'DELETE' });
+
     return {
         getUserById,
         getRecommendation,
         getSearch,
+        deleteUser,
     }
 }

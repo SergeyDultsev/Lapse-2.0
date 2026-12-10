@@ -1,4 +1,4 @@
-import type { tButtonSize, tButtonType, tButtonVariant } from '@shared/ui/ui-button/UIButton';
+import type { tButtonSize, tButtonType, tButtonVariant } from '@shared/ui/ui-button/interfaces/IButton.ts';
 import type { IUser } from "@modules/users/model/IUser.ts";
 
 
@@ -10,17 +10,14 @@ export interface SettingsItem {
     buttonSize?: tButtonSize;
     buttonVariant?: tButtonVariant;
     buttonType?: tButtonType;
-    action?: tSettingsAction;
+    onClick?: () => void;
 }
 
-export type tSettingsAction =
-    | 'change-username'
-    | 'change-bio'
-    | 'toggle-theme'
-    | 'delete-account';
-
 export const createSettingsBarItems = (
-    userData: IUser | null
+    userData: IUser | null,
+    fn: {
+        deleteUser: () => void;
+    }
 ): SettingsItem[] => [
     {
         id: 'username',
@@ -30,7 +27,6 @@ export const createSettingsBarItems = (
         buttonSize: 'sm',
         buttonVariant: 'primary',
         buttonType: 'button',
-        action: 'change-username',
     },
     {
         id: 'bio',
@@ -40,7 +36,6 @@ export const createSettingsBarItems = (
         buttonSize: 'sm',
         buttonVariant: 'primary',
         buttonType: 'button',
-        action: 'change-bio',
     },
     {
         id: 'theme',
@@ -50,7 +45,6 @@ export const createSettingsBarItems = (
         buttonSize: 'sm',
         buttonVariant: 'primary',
         buttonType: 'button',
-        action: 'toggle-theme',
     },
     {
         id: 'delete',
@@ -60,6 +54,6 @@ export const createSettingsBarItems = (
         buttonSize: 'sm',
         buttonVariant: 'danger',
         buttonType: 'button',
-        action: 'delete-account',
+        onClick: () => fn.deleteUser(),
     },
 ];

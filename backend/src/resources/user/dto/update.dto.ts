@@ -1,4 +1,10 @@
-import { IsEmail, IsOptional, IsString, Length } from 'class-validator';
+import {
+  IsEmail,
+  IsOptional,
+  IsString,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 
 export class UpdateDto {
   @IsString()
@@ -10,12 +16,13 @@ export class UpdateDto {
   email?: string;
 
   @IsString()
-  @Length(8)
+  @MinLength(8)
   @IsOptional()
   password?: string;
 
   @IsString()
   @IsOptional()
+  @MaxLength(150)
   bio?: string;
 
   @IsString()
