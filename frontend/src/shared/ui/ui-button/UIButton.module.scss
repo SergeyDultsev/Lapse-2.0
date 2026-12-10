@@ -29,19 +29,42 @@
     &:hover {
       cursor: pointer;
       color: var(--accent-primary);
-      background: none;
+      background-color: var(--accent-muted);
+      border: 1px solid var(--accent-muted);
       transition: all .2s ease-in-out;
+    }
+
+    &__disabled {
+      background-color: var(--bg-secondary);
+      cursor: not-allowed;
+    }
+
+    &__active {
+      color: var(--accent-primary);
+      background: none;
     }
   }
 
-  &__disabled {
-    background-color: var(--bg-secondary);
-    cursor: not-allowed;
-  }
-
-  &__active {
-    color: var(--accent-primary);
+  &__secondary {
+    color: #FFFFFF;
     background: none;
+    border: 1px solid var(--accent-primary);
+
+    &:hover {
+      cursor: pointer;
+      color: var(--accent-muted);
+      border: 1px solid var(--accent-muted);
+      transition: all .2s ease-in-out;
+    }
+
+    &__disabled {
+      border: 1px solid  var(--bg-secondary);
+      cursor: not-allowed;
+    }
+
+    &__active {
+      border: 1px solid var(--accent-primary);
+    }
   }
 
   &__danger {

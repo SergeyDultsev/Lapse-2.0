@@ -1,9 +1,7 @@
 import type { tButtonSize, tButtonType, tButtonVariant } from '@shared/ui/ui-button/interfaces/IButton.ts';
-import type { IUser } from "@modules/users/model/IUser.ts";
-
 
 export interface SettingsItem {
-    id: 'username' | 'bio' | 'theme' | 'delete';
+    id: 'about' | 'theme' | 'delete';
     title: string;
     description: string;
     buttonText?: string;
@@ -13,26 +11,18 @@ export interface SettingsItem {
     onClick?: () => void;
 }
 
+interface ISettingsActions {
+    deleteUser: () => void;
+}
+
 export const createSettingsBarItems = (
-    userData: IUser | null,
-    fn: {
-        deleteUser: () => void;
-    }
+    fn: ISettingsActions,
 ): SettingsItem[] => [
     {
-        id: 'username',
-        title: 'Имя пользователя',
-        description: userData?.username ?? 'Not Found',
-        buttonText: 'Изменить имя',
-        buttonSize: 'sm',
-        buttonVariant: 'primary',
-        buttonType: 'button',
-    },
-    {
-        id: 'bio',
-        title: 'Описание профиля',
-        description: userData?.bio ?? 'Not Found',
-        buttonText: 'Изменить описание',
+        id: 'about',
+        title: 'О себе',
+        description: 'Информация о вас: имя, фото и описание',
+        buttonText: 'Изменить информацию о себе',
         buttonSize: 'sm',
         buttonVariant: 'primary',
         buttonType: 'button',
@@ -49,11 +39,11 @@ export const createSettingsBarItems = (
     {
         id: 'delete',
         title: 'Удалить аккаунт',
-        description: 'Вы можете восстановится аккаунт в течении 30 дней',
+        description: 'Аккаунт будет удален безвозвратно',
         buttonText: 'Удалить аккаунт',
         buttonSize: 'sm',
         buttonVariant: 'danger',
         buttonType: 'button',
-        onClick: () => fn.deleteUser(),
+        onClick: fn.deleteUser,
     },
 ];
