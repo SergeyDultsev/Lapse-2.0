@@ -103,9 +103,10 @@ export class UserService {
       updatedUser.password = await bcrypt.hash(updatedUser.password, 10);
     }
 
-    this.userRepository.merge(user, updatedUser);
+    const updUser = this.userRepository.merge(user, updatedUser);
+    const savedUser = await this.userRepository.save(updUser);
 
-    return this.sanitizeUser(user);
+    return this.sanitizeUser(savedUser);
   }
 
   /**
