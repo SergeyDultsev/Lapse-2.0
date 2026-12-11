@@ -8,6 +8,7 @@ import { Avatar } from "@modules/users/ui/avatar/ui/Avatar.tsx";
 import styles from './ProfileBar.module.scss';
 
 export const ProfileBar: FC<IUser> = (user: IUser) => {
+    // TODO: Передавать состояние подписки
     const { buttonUser, me } = useProfileBar(user.userId, false);
 
 
@@ -20,7 +21,7 @@ export const ProfileBar: FC<IUser> = (user: IUser) => {
                 <div className={styles['profile-info__content']}>
                     <div className={styles['profile-info__content__top']}>
                         <h2 className={styles['profile-info__content__name']}>{ user.username }</h2>
-                        {user.bio ?? (
+                        {user.bio && (
                           <p className={styles['profile-info__content__data']}>{ user.bio }</p>
                         )}
                     </div>

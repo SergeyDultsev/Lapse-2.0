@@ -7,7 +7,7 @@ export const useProfileBar = (id: string, isFollowed: boolean) => {
 
     const buttonUser = useMemo(
         () => createButtonsUsers(isFollowed),
-        [id]
+        [id, isFollowed],
     );
 
     return {
