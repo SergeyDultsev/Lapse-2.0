@@ -48,25 +48,13 @@ export const AuthForm: FC<{
     return (
         <form className={styles['auth-form']} onSubmit={onSubmit}>
 
-            {credentialsForm === 'login' ?
-                (
-                    <div className={styles['auth-form__header']}>
-                        <h2 className={styles['auth-form__header__title']}>
-                            { formConfig.title }
-                        </h2>
-                    </div>
-                ) : (
-                    <div className={styles['auth-form__header']}>
-                        <h2 className={styles['auth-form__header__title']}>
-                            { formConfig.title }
-                        </h2>
-                    </div>
-                )
-            }
+            <h2 className={styles['auth-form__title']}>
+                { formConfig.title }
+            </h2>
 
             {credentialsForm === 'login' ?
                 (
-                    <div className={styles['auth-form__inputs']}>
+                    <div className={styles['auth-form__block']}>
                         <UIInput
                             name="email"
                             typeInput={'base'}
@@ -87,7 +75,7 @@ export const AuthForm: FC<{
                         />
                     </div>
                 ) : (
-                    <div className={styles['auth-form__inputs']}>
+                    <div className={styles['auth-form__block']}>
                         <UIInput
                             name="username"
                             typeInput={'base'}
@@ -128,32 +116,20 @@ export const AuthForm: FC<{
                 )
             }
 
-            {credentialsForm === 'login' ?
-                (
-                    <UIButton
-                        size={'lg'}
-                        variant={'primary'}
-                        type="submit"
-                    >
-                        { formConfig.button }
-                    </UIButton>
-                ) : (
-                    <UIButton
-                        size={'lg'}
-                        variant={'primary'}
-                        type="submit"
-                    >
-                        { formConfig.button }
-                    </UIButton>
-                )
-            }
+            <UIButton
+                size={'lg'}
+                variant={'primary'}
+                type="submit"
+            >
+                { formConfig.button }
+            </UIButton>
 
             {credentialsForm === 'login' ?
                 (
                     <div className={styles['auth-form__footer']}>
-                        <p className={styles['auth-form__footer__description']}>Первый раз на сайте?</p>
+                        <p className={styles['auth-form__description']}>Первый раз на сайте?</p>
                         <p
-                            className={styles['auth-form__footer__link']}
+                            className={styles['auth-form__link']}
                             onClick={() => setCredentialsForm('register')}
                         >
                             { formConfig.footer }
@@ -161,9 +137,9 @@ export const AuthForm: FC<{
                     </div>
                 ) : (
                     <div className={styles['auth-form__footer']}>
-                        <p className={styles['auth-form__footer__description']}>Уже есть аккаунт?</p>
+                        <p className={styles['auth-form__description']}>Уже есть аккаунт?</p>
                         <p
-                            className={styles['auth-form__footer__link']}
+                            className={styles['auth-form__link']}
                             onClick={() => setCredentialsForm('login')}
                         >
                             { formConfig.footer }

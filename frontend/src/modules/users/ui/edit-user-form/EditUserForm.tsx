@@ -1,10 +1,9 @@
-'use client';
-
 import  { type FC, useState} from "react";
 
-import styles from './editUserForm.module.scss';
 import { UIInput } from "@shared/ui/ui-input/UIInput.tsx";
 import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
+
+import styles from './EditUserForm.module.scss';
 
 export const EditUserForm: FC = () => {
 
@@ -20,11 +19,16 @@ export const EditUserForm: FC = () => {
     }
 
     return (
-        <form className={styles['user-edit-form']}>
-            <div className={styles['user-edit-form__inputs']}>
+        <form className={styles['edit-form']}>
+
+            <h2 className={styles['edit-form__title']}>
+                Изменение профиля
+            </h2>
+
+            <div className={styles['edit-form__block']}>
                 <UIInput
                     name="username"
-                    typeInput={'auth'}
+                    typeInput={'base'}
                     type={'text'}
                     placeholder={'Имя пользователя'}
                     required={true}
@@ -51,21 +55,24 @@ export const EditUserForm: FC = () => {
                 />
             </div>
 
-            <UIButton
-                size={'lg'}
-                variant={'primary'}
-                type="submit"
-            >
-                Отправить
-            </UIButton>
+            <div className={styles['edit-form__footer']}>
+                <UIButton
+                    size={'lg'}
+                    variant={'primary'}
+                    type="submit"
+                >
+                    Отправить
+                </UIButton>
 
-            <UIButton
-                size={'lg'}
-                variant={'primary'}
-                type="submit"
-            >
-                Очистить
-            </UIButton>
+                <UIButton
+                    size={'lg'}
+                    variant={'primary'}
+                    type="submit"
+                >
+                    Очистить
+                </UIButton>
+            </div>
+
         </form>
     );
 };

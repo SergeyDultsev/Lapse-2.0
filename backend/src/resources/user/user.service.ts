@@ -4,7 +4,6 @@ import { ILike, Not, Repository } from 'typeorm';
 import { UserEntity } from '@resources/user/entites/user.entity';
 import { QueryDto } from '@/common/dto/query-dto';
 import { UpdateDto } from '@resources/user/dto/update.dto';
-import { AuthService } from '@resources/auth/auth.service';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
@@ -45,7 +44,7 @@ export class UserService {
   async getUsersRecommendation(userId: string | null) {
     const users = await this.userRepository.find({
       where: {
-        userId: Not(userId),
+        ...(userId ? { userId: Not(userId) } : {}),
       },
     });
 
