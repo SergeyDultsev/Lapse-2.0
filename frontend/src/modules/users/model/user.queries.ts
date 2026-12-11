@@ -1,7 +1,7 @@
-import {useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { userKeys } from './user.key';
 import { useUserApi } from "@modules/users/api/useUserApi.ts";
-import {useNavigate} from "react-router";
+import { useNavigate } from "react-router";
 
 export const useUser = (id: string) => {
     const { getUserById } = useUserApi();
@@ -17,7 +17,7 @@ export const useUsersRecommendation = (id?: string | null) => {
     const { getRecommendation } = useUserApi();
 
     return useQuery({
-        queryKey: userKeys.recommendation(id ?? undefined),
+        queryKey: userKeys.recommendation(),
         queryFn: ({ signal }) => getRecommendation(signal),
     });
 };

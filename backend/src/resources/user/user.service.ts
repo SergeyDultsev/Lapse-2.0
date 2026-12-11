@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { ILike, Repository } from 'typeorm';
+import { ILike, Not, Repository } from 'typeorm';
 import { UserEntity } from '@resources/user/entites/user.entity';
 import { QueryDto } from '@/common/dto/query-dto';
 import { UpdateDto } from '@resources/user/dto/update.dto';
@@ -12,7 +12,6 @@ export class UserService {
   constructor(
     @InjectRepository(UserEntity)
     private userRepository: Repository<UserEntity>,
-    private authService: AuthService,
   ) {}
 
   /**
@@ -44,7 +43,11 @@ export class UserService {
    * @returns Коллекцию сериализованных пользователей
    */
   async getUsersRecommendation(userId: string | null) {
-    const users = await this.userRepository.find();
+    const users = await this.userRepository.find({
+      where: {
+        userId: Not(userId),
+      },
+    });
 
     // TODO: Сделать, чтобы выдавались пользователи которые подписаны на подписку
 
@@ -123,7 +126,6 @@ export class UserService {
       throw new HttpException('User not found.', HttpStatus.NOT_FOUND);
     }
 
-    await this.authService.logout(userId);
     await this.userRepository.delete(userId);
 
     return this.sanitizeUser(user);

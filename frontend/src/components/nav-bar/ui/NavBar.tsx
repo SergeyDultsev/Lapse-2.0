@@ -3,11 +3,11 @@ import { Link } from "react-router";
 import { createNavBarItems } from "@components/nav-bar/config/navbar.config.tsx";
 import { UINavItem } from "@shared/ui/ui-nav-item/ui/UINavItem.tsx";
 import { useMe } from "@modules/auth/model/auth.queries.ts";
-
-import styles from './NavBar.module.scss';
 import { useModal } from "@app/providers/ModalProvider.tsx";
 import { AuthModal } from "@modules/auth/ui/auth-modal/AuthModal.tsx";
 import { useAuth } from "@modules/auth/hooks/useAuth.ts";
+
+import styles from './NavBar.module.scss';
 
 export const NavBar: FC = () => {
     const { data: me } = useMe();

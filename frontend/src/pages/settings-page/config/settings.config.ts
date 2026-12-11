@@ -13,6 +13,7 @@ export interface SettingsItem {
 
 interface ISettingsActions {
     deleteUser: () => void;
+    openEditUserModal: () => void;
 }
 
 export const createSettingsBarItems = (
@@ -26,6 +27,7 @@ export const createSettingsBarItems = (
         buttonSize: 'sm',
         buttonVariant: 'primary',
         buttonType: 'button',
+        onClick: fn.openEditUserModal,
     },
     {
         id: 'theme',

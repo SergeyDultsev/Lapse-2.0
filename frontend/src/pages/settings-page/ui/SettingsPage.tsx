@@ -4,12 +4,18 @@ import { createSettingsBarItems } from "@/pages/settings-page/config/settings.co
 import { useUser } from "@modules/users/hooks/useUser.ts";
 
 import styles from './SettingsPage.module.scss'
+import { useModal } from "@app/providers/ModalProvider.tsx";
+import { EditUserModal } from "@modules/users/ui/edit-user-modal/editUserModal.tsx";
 
 export const SettingsPage: FC = () => {
     const { deleteUser } = useUser();
+    const modal = useModal();
+
+    const openEditUserModal = () => modal?.openModal(<EditUserModal />)
 
     const settingItems = createSettingsBarItems({
-        deleteUser
+        deleteUser,
+        openEditUserModal,
     });
 
     return (

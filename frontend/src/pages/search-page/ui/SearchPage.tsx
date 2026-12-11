@@ -1,17 +1,19 @@
 import { type FC, useState} from "react";
 import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
-
-import styles from "./SearchPage.module.scss";
 import { UIIcon } from "@shared/ui/ui-icon/UIIcon.tsx";
 import { useDebounce } from "@shared/hooks/useDebounce.ts";
 import { useUsersRecommendation, useUsersSearch } from "@modules/users/model/user.queries.ts";
 import { useNavigate } from "react-router";
-import { Avatar } from "@modules/users/components/avatar/ui/Avatar.tsx";
+import { Avatar } from "@modules/users/ui/avatar/ui/Avatar.tsx";
 import type { IUser } from "@modules/users/model/IUser.ts";
+
+import styles from "./SearchPage.module.scss";
+
+type tEntityChoice = 'user' | 'post';
 
 export const SearchPage: FC = () => {
     const [debouncedSearch, setDebouncedSearch] = useState<string>('');
-    const [entityChoise, setEntityChoise] = useState<'user' | 'post'>('user');
+    const [entityChoice, setEntityChoice] = useState<tEntityChoice>('user');
 
     const navigate = useNavigate();
 
@@ -68,16 +70,16 @@ export const SearchPage: FC = () => {
                     <UIButton
                         size={'sm'}
                         variant={'primary'}
-                        isActive={entityChoise === 'user'}
-                        onClick={() => setEntityChoise('user')}
+                        isActive={entityChoice === 'user'}
+                        onClick={() => setEntityChoice('user')}
                     >
                         Пользователи
                     </UIButton>
                     <UIButton
                         size={'sm'}
                         variant={'primary'}
-                        isActive={entityChoise === 'post'}
-                        onClick={() => setEntityChoise('post')}
+                        isActive={entityChoice === 'post'}
+                        onClick={() => setEntityChoice('post')}
                     >
                         Посты
                     </UIButton>

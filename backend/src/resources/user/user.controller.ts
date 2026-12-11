@@ -33,6 +33,19 @@ export class UserController {
     };
   }
 
+  @Get(['/recommendation'])
+  @UseGuards(JwtGuard)
+  @HttpCode(200)
+  async usersRecommendation(@Req() req: Request & { user: JwtPayload }) {
+    const users = await this.userService.getUsersRecommendation(req.user.userId);
+
+    return {
+      data: users,
+      message: 'Users recommendation',
+      statusCode: HttpStatus.OK,
+    };
+  }
+
   @Get(':id')
   @HttpCode(200)
   async findOne(@Param('id') id: string) {
@@ -70,21 +83,6 @@ export class UserController {
     return {
       data: user,
       message: `User successful delete`,
-      statusCode: HttpStatus.OK,
-    };
-  }
-
-  @Get(['/recommendation'])
-  @UseGuards(JwtGuard)
-  @HttpCode(200)
-  async usersRecommendation(@Req() req: Request & { user: JwtPayload }) {
-    const users = await this.userService.getUsersRecommendation(
-      req.user.userId ?? null,
-    );
-
-    return {
-      data: users,
-      message: 'Users recommendation',
       statusCode: HttpStatus.OK,
     };
   }

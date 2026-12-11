@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AuthService } from '@resources/auth/auth.service';
 import { AuthController } from '@resources/auth/auth.controller';
-import { UserService } from '@resources/user/user.service';
 import { JwtStrategy } from '@resources/auth/strategies/jwt.strategy';
 import { JwtRefreshStrategy } from '@resources/auth/strategies/jwt-refresh-strategy';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -9,9 +8,11 @@ import { UserEntity } from '@resources/user/entites/user.entity';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { UserModule } from '@resources/user/user.module';
 
 @Module({
   imports: [
+    UserModule,
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -35,6 +36,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     TypeOrmModule.forFeature([UserEntity]),
   ],
   controllers: [AuthController],
-  providers: [AuthService, UserService, JwtStrategy, JwtRefreshStrategy],
+  providers: [AuthService, JwtStrategy, JwtRefreshStrategy],
 })
 export class AuthModule {}

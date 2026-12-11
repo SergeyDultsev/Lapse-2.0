@@ -9,7 +9,7 @@
   transition: all .2s ease-in-out;
 
   &:hover{
-    color: var(--color-accent-100);
+    color: var(--text-white);
     background-color: var(--bg-tertiary);
     transition: all .2s ease-in-out;
   }
@@ -29,7 +29,7 @@
   display: flex;
   gap: 10px;
   cursor: pointer;
-  color: var(--color-accent-100);
+  color: var(--text-white);
   background-color: var(--bg-tertiary);
   border: 1px solid var(--border-default);
   border-radius: var(--border-radius-small);

@@ -3,7 +3,7 @@ import { useProfileBar } from '@components/profile-bar/hooks/useProfileBar';
 import type { IUser } from '@modules/users/model/IUser.ts';
 import { shortyNumber } from "@shared/utils/shortyNumber.ts";
 import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
-import { Avatar } from "@modules/users/components/avatar/ui/Avatar.tsx";
+import { Avatar } from "@modules/users/ui/avatar/ui/Avatar.tsx";
 
 import styles from './ProfileBar.module.scss';
 

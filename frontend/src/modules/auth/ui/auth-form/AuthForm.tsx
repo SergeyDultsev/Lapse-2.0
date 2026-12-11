@@ -69,7 +69,7 @@ export const AuthForm: FC<{
                     <div className={styles['auth-form__inputs']}>
                         <UIInput
                             name="email"
-                            typeInput={'auth'}
+                            typeInput={'base'}
                             type={'email'}
                             placeholder={'Почта'}
                             required={true}
@@ -78,7 +78,7 @@ export const AuthForm: FC<{
                         />
                         <UIInput
                             name="password"
-                            typeInput={'auth'}
+                            typeInput={'base'}
                             type={'password'}
                             placeholder={'Пароль'}
                             required={true}
@@ -90,7 +90,7 @@ export const AuthForm: FC<{
                     <div className={styles['auth-form__inputs']}>
                         <UIInput
                             name="username"
-                            typeInput={'auth'}
+                            typeInput={'base'}
                             type={'text'}
                             placeholder={'Имя пользователя'}
                             required={true}
@@ -99,7 +99,7 @@ export const AuthForm: FC<{
                         />
                         <UIInput
                             name="email"
-                            typeInput={'auth'}
+                            typeInput={'base'}
                             type={'email'}
                             placeholder={'Почта'}
                             required={true}
@@ -108,7 +108,7 @@ export const AuthForm: FC<{
                         />
                         <UIInput
                             name="password"
-                            typeInput={'auth'}
+                            typeInput={'base'}
                             type={'password'}
                             placeholder={'Пароль'}
                             required={true}
@@ -117,7 +117,7 @@ export const AuthForm: FC<{
                         />
                         <UIInput
                             name="repeatPassword"
-                            typeInput={'auth'}
+                            typeInput={'base'}
                             type={'password'}
                             placeholder={'Повтор пароля'}
                             required={true}

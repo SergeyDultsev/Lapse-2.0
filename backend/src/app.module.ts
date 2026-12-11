@@ -5,7 +5,7 @@ import { UserModule } from '@/resources/user/user.module';
 import { AuthModule } from '@/resources/auth/auth.module';
 import { ConfigModule, ConfigType } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { FollowModule } from './resources/follow/follow.module';
+import { FollowModule } from '@/resources/follow/follow.module';
 import databaseConfig from '@/config/database.config';
 import jwtConfig from '@/config/jwt.config';
 
