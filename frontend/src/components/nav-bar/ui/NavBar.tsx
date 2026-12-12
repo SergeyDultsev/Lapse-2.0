@@ -4,6 +4,7 @@ import { createNavBarItems } from "@components/nav-bar/config/navbar.config.tsx"
 import { UINavItem } from "@shared/ui/ui-nav-item/UINavItem.tsx";
 import { useMe } from "@modules/auth/model/auth.queries.ts";
 import { useModal } from "@app/providers/ModalProvider.tsx";
+import { useTheme } from "@app/providers/ThemeProvider.tsx";
 import { AuthModal } from "@modules/auth/ui/auth-modal/AuthModal.tsx";
 import { useAuth } from "@modules/auth/hooks/useAuth.ts";
 
@@ -14,12 +15,14 @@ export const NavBar: FC = () => {
     const { logout } = useAuth();
 
     const modal = useModal();
+    const { toggleTheme } = useTheme();
 
     const openAuthModal = () => {modal?.openModal(<AuthModal mode={'register'} />)}
 
+
     const items = createNavBarItems(
         me?.userId,
-        { logout, openAuthModal }
+        { logout, openAuthModal, toggleTheme }
     );
 
     return (

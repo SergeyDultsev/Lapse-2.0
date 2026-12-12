@@ -6,6 +6,7 @@ export const createNavBarItems = (
     fn: {
         logout: () => void;
         openAuthModal: () => void;
+        toggleTheme: () => void;
     }
 ): INavbarItem[] => [
     {
@@ -53,6 +54,7 @@ export const createNavBarItems = (
         name: 'Тема',
         icon: <UIIcon name={'DarkMode'} />,
         isVisible: true,
+        onClick: fn.toggleTheme,
     },
     {
         name: 'Выход',

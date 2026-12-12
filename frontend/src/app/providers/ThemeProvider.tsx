@@ -4,7 +4,7 @@ const THEME_STORAGE_KEY = 'theme-storage';
 
 type tTheme = 'light' | 'dark' | 'system';
 
-const themeNames: Record<tTheme, string> = {
+export const themeNames: Record<tTheme, string> = {
     light: 'Светлая',
     dark: 'Темная',
     system: 'Системная',
