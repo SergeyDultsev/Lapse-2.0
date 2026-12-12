@@ -12,7 +12,6 @@ export const ProfileBar: FC<IUser> = (user: IUser) => {
     const { buttonUser, me } = useProfileBar(user.userId, false);
 
 
-    // TODO: Сделать надписи подписчиков/подписок/поста исходя от реально кол-ва
     return (
         <section className={styles['profile']}>
             <div className={styles['profile-info']}>
@@ -25,29 +24,25 @@ export const ProfileBar: FC<IUser> = (user: IUser) => {
                           <p className={styles['profile-info__content__data']}>{ user.bio }</p>
                         )}
                     </div>
-                    <div className={styles['profile-info__content__bottom']}>
-                        <p className={styles['profile-info__content__data']}>{ shortyNumber(user.meta.countFollowers) } подписчика - (ков)</p>
-                        <p className={styles['profile-info__content__data']}>{ shortyNumber(user.meta.countSubscriptions) } подписки - (ок)</p>
-                        <p className={styles['profile-info__content__data']}>{ shortyNumber(user.meta.countPosts) } поста - (ов)</p>
-                    </div>
+
+                    {me?.userId != user.userId && (
+                        <div className={styles['profile-info__content__bottom']}>
+                            {buttonUser.map((button) => (
+                                    <UIButton
+                                        onClick={button.onClick}
+                                        variant={button.variant}
+                                        size={button.size}
+                                        key={button.children}
+                                    >
+                                        { button.children }
+                                    </UIButton>
+                                )
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
 
-            {me?.userId != user.userId && (
-                <div className={styles['profile__btns']}>
-                    {buttonUser.map((button) => (
-                            <UIButton
-                                onClick={button.onClick}
-                                variant={button.variant}
-                                size={button.size}
-                                key={button.children}
-                            >
-                                { button.children }
-                            </UIButton>
-                        )
-                    )}
-                </div>
-            )}
         </section>
     );
 };

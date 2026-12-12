@@ -39,17 +39,17 @@ export const ProfilePage: FC = () => {
         return [
             {
                 name: 'entity',
-                label: `${user.meta.countPosts} Поста`,
+                label: `${user.meta.countPosts} поста`,
                 value: 'posts',
             },
             {
                 name: 'entity',
-                label: `${user.meta.countFollowers} Подписчик`,
+                label: `${user.meta.countFollowers} подписчик`,
                 value: 'followers',
             },
             {
                 name: 'entity',
-                label: `${user.meta.countSubscriptions} Подписки`,
+                label: `${user.meta.countSubscriptions} подписки`,
                 value: 'subscribe',
             },
         ];
