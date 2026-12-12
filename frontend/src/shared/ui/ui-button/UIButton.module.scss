@@ -28,7 +28,6 @@
 
     &:hover {
       cursor: pointer;
-      color: var(--accent-primary);
       background-color: var(--accent-muted);
       border: 1px solid var(--accent-muted);
       transition: all .2s ease-in-out;
@@ -40,8 +39,8 @@
     }
 
     &__active {
-      color: var(--accent-primary);
-      background: none;
+      background-color: var(--accent-muted);
+      border: 1px solid var(--accent-muted);
     }
   }
 
@@ -67,13 +66,10 @@
   &__danger {
     color: #FFFFFF;
     background-color: var(--error-color);
-    border: 1px solid var(--error-color);
 
     &:hover {
       cursor: pointer;
-      color: var(--error-color);
-      border: 1px solid var(--error-color);
-      background-color: #FFFFFF;
+      background-color: #dd0707;
       transition: all .2s ease-in-out;
     }
   }
