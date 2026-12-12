@@ -1,19 +1,4 @@
 .search-bar {
-  background-color: var(--bg-secondary);
-  border-radius: var(--border-radius-medium);
-  padding: 20px;
-
-  &__top {
-    display: flex;
-    gap: 10px;
-  }
-
-  &__bottom {
-    margin-top: 6px;
-  }
-}
-
-.search_block {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -24,9 +9,15 @@
   border: 1px solid var(--border-default);
   transition: all .2s ease-in-out;
 
-  .search_block:focus-within {
+  &:focus-within {
     border-color: var(--accent-primary);
   }
+}
+
+.search_control {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
 }
 
 .search-input {

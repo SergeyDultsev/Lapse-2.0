@@ -17,7 +17,7 @@ export const ProfilePage: FC = () => {
         isError
     } = useUser(userId ?? '');
 
-    const variantsContent = [
+    const variantsEntities = [
         {
             name: 'entity', label: 'Посты', value: 'posts',
         },
@@ -27,7 +27,7 @@ export const ProfilePage: FC = () => {
         {
             name: 'entity', label: 'Подписки', value: 'subscribe',
         }
-    ]
+    ];
 
     return (
         <main className={'main'}>
@@ -36,7 +36,11 @@ export const ProfilePage: FC = () => {
 
             {user && <ProfileBar {...user} />}
 
-            <UISwitcher variants={variantsContent} checked={entityChoice} onChange={setEntityChoice}/>
+            <UISwitcher
+                variants={variantsEntities}
+                checked={entityChoice}
+                onChange={() => setEntityChoice}
+            />
         </main>
     );
 };

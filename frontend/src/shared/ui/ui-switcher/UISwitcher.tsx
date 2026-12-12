@@ -15,13 +15,9 @@ interface IUISwitcherProps {
     onChange: (value: string) => void;
 }
 
-export const UISwitcher: FC<IUISwitcherProps> = ({
-                                                     variants,
-                                                     checked,
-                                                     onChange
-                                                 }) => {
-    return (
+export const UISwitcher: FC<IUISwitcherProps> = ({ variants, checked, onChange}) => {
 
+    return (
         <div
             className={styles["ui-switcher"]}
         >
@@ -46,6 +42,5 @@ export const UISwitcher: FC<IUISwitcherProps> = ({
                 </>
             ))}
         </div>
-
     );
 };

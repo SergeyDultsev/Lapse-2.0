@@ -3,14 +3,16 @@ import type { FC } from "react";
 import { UIButton } from '@shared/ui/ui-button/UIButton';
 import { UIInput } from '@shared/ui/ui-input/UIInput';
 import { useAuth } from "@modules/auth/hooks/useAuth.ts";
-import { useModal } from "@app/providers/ModalProvider.tsx";
 import type { tCredentialsForm } from "@modules/auth/config/auth.config.ts";
 
 import styles from './AuthForm.module.scss';
 
-export const AuthForm: FC<{
+interface IAuthFormProps {
     mode: tCredentialsForm
-}> = ({ mode }) => {
+    onCloseModal: () => void
+}
+
+export const AuthForm: FC<IAuthFormProps> = ({ mode, onCloseModal }) => {
     const {
         credentialsForm,
         authData,
@@ -20,8 +22,6 @@ export const AuthForm: FC<{
         setCredentialsForm,
         setForm,
     } = useAuth(mode);
-
-    const modal = useModal();
 
     const onSubmit = async (e) => {
         e.preventDefault();
@@ -41,7 +41,7 @@ export const AuthForm: FC<{
                 });
             }
 
-            modal?.closeModal();
+            onCloseModal();
         } catch (e) { console.error(e); }
     };
 

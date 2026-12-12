@@ -1,12 +1,15 @@
-import  { type FC, useState} from "react";
+import  { type FC, type FormEvent, useState} from "react";
 
 import { UIInput } from "@shared/ui/ui-input/UIInput.tsx";
 import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
 
 import styles from './EditUserForm.module.scss';
 
-export const EditUserForm: FC = () => {
+interface IEditUserFormProps {
+    onCloseModal: () => void;
+}
 
+export const EditUserForm: FC<IEditUserFormProps> = ({ onCloseModal }) => {
     const [editData, setEditData] = useState({
         username: '',
         email: '',
@@ -18,8 +21,14 @@ export const EditUserForm: FC = () => {
         setEditData(prevData => ({ ...prevData, [fieldName]: value }));
     }
 
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        console.log('Отправленные данные:', editData);
+    };
+
     return (
-        <form className={styles['edit-form']}>
+        <form className={styles['edit-form']} onSubmit={handleSubmit}>
 
             <h2 className={styles['edit-form__title']}>
                 Изменение профиля
@@ -67,9 +76,10 @@ export const EditUserForm: FC = () => {
                 <UIButton
                     size={'md'}
                     variant={'secondary'}
-                    type="submit"
+                    type="button"
+                    onClick={onCloseModal}
                 >
-                    Очистить
+                    Отменить
                 </UIButton>
             </div>
 

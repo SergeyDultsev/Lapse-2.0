@@ -6,14 +6,25 @@ import { useUsersRecommendation, useUsersSearch } from "@modules/users/model/use
 import { useNavigate } from "react-router";
 import { Avatar } from "@modules/users/ui/avatar/ui/Avatar.tsx";
 import type { IUser } from "@modules/users/model/IUser.ts";
+import { UISwitcher } from "@shared/ui/ui-switcher/UISwitcher.tsx";
 
 import styles from "./SearchPage.module.scss";
+
 
 type tEntityChoice = 'user' | 'post';
 
 export const SearchPage: FC = () => {
     const [debouncedSearch, setDebouncedSearch] = useState<string>('');
     const [entityChoice, setEntityChoice] = useState<tEntityChoice>('user');
+
+    const variantsEntities = [
+        {
+            name: 'entity', label: 'Пользователи', value: 'user',
+        },
+        {
+            name: 'entity', label: 'Посты', value: 'post',
+        },
+    ];
 
     const navigate = useNavigate();
 
@@ -49,42 +60,29 @@ export const SearchPage: FC = () => {
     return (
         <main className={'main'}>
             <section className={styles['search-bar']}>
-                <div className={styles['search-bar__top']}>
-                    <div className={styles['search_block']}>
-                        <UIIcon name={'Search'} />
-                        <input
-                            className={styles['search-input']}
-                            placeholder={'Поиск...'}
-                            onChange={(e) => handleSearch(e.target.value)}
-                        />
-                    </div>
-                    <UIButton
-                        size={'md'}
-                        variant={'primary'}
-                    >
-                        Фильтры
-                    </UIButton>
-                </div>
-
-                <div className={styles['search-bar__bottom']}>
-                    <UIButton
-                        size={'sm'}
-                        variant={'primary'}
-                        isActive={entityChoice === 'user'}
-                        onClick={() => setEntityChoice('user')}
-                    >
-                        Пользователи
-                    </UIButton>
-                    <UIButton
-                        size={'sm'}
-                        variant={'primary'}
-                        isActive={entityChoice === 'post'}
-                        onClick={() => setEntityChoice('post')}
-                    >
-                        Посты
-                    </UIButton>
-                </div>
+                <UIIcon name={'Search'} />
+                <input
+                    className={styles['search-input']}
+                    placeholder={'Поиск...'}
+                    onChange={(e) => handleSearch(e.target.value)}
+                />
             </section>
+
+            <div className={styles['search_control']}>
+                <UISwitcher
+                    variants={variantsEntities}
+                    checked={entityChoice}
+                    onChange={() => setEntityChoice}
+                />
+
+                <UIButton
+                    size={'md'}
+                    variant={'primary'}
+                >
+                    Фильтры
+                </UIButton>
+
+            </div>
 
             <section className={styles['user-list']}>
                 {isLoading && <p>Загрузка рекомендаций...</p>}
