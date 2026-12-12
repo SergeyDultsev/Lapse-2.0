@@ -37,7 +37,9 @@ export class UserController {
   @UseGuards(JwtGuard)
   @HttpCode(200)
   async usersRecommendation(@Req() req: Request & { user: JwtPayload }) {
-    const users = await this.userService.getUsersRecommendation(req.user.userId);
+    const users = await this.userService.getUsersRecommendation(
+      req.user.userId,
+    );
 
     return {
       data: users,
