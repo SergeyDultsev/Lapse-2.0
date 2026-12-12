@@ -1,5 +1,4 @@
-
-import type { FC } from "react";
+import  { type FC, useId} from "react";
 
 import styles from './UISwitcher.module.scss';
 
@@ -15,32 +14,34 @@ interface IUISwitcherProps {
     onChange: (value: string) => void;
 }
 
-export const UISwitcher: FC<IUISwitcherProps> = ({ variants, checked, onChange}) => {
+export const UISwitcher: FC<IUISwitcherProps> = ({ variants, checked, onChange }) => {
+    const uniqueId = useId();
 
     return (
-        <div
-            className={styles["ui-switcher"]}
-        >
-            {variants.map((item) => (
-                <>
-                    <input
-                        className={styles["ui-switcher__input"]}
-                        type="radio"
-                        name={item.name}
-                        id={`option-${item.value}`}
-                        value={item.value}
-                        checked={checked === item.value}
-                        onChange={() => onChange(item.value)}
-                    />
+        <div className={styles["ui-switcher"]} role="radiogroup">
+            {variants.map((item) => {
+                const inputId = `${uniqueId}-${item.value}`;
 
-                    <label
-                        className={styles["ui-switcher__label"]}
-                        htmlFor={`option-${item.value}`}
+                return (
+                    <div
+                        className={styles["ui-switcher__item"]}
+                        key={item.value}
                     >
-                        {item.label}
-                    </label>
-                </>
-            ))}
+                        <input
+                            className={styles["ui-switcher__input"]}
+                            type="radio"
+                            name={item.name}
+                            id={inputId}
+                            value={item.value}
+                            checked={checked === item.value}
+                            onChange={() => onChange(item.value)}
+                        />
+                        <label className={styles["ui-switcher__label"]} htmlFor={inputId}>
+                            {item.label}
+                        </label>
+                    </div>
+                );
+            })}
         </div>
     );
 };

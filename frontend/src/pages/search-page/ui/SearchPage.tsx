@@ -10,7 +10,6 @@ import { UISwitcher } from "@shared/ui/ui-switcher/UISwitcher.tsx";
 
 import styles from "./SearchPage.module.scss";
 
-
 type tEntityChoice = 'user' | 'post';
 
 export const SearchPage: FC = () => {
@@ -72,7 +71,7 @@ export const SearchPage: FC = () => {
                 <UISwitcher
                     variants={variantsEntities}
                     checked={entityChoice}
-                    onChange={() => setEntityChoice}
+                    onChange={(value) => setEntityChoice(value as tEntityChoice)}
                 />
 
                 <UIButton

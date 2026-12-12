@@ -1,4 +1,4 @@
-import { type FC, useMemo, useState} from "react";
+import { type FC, useMemo, useState } from "react";
 import { ProfileBar } from "@components/profile-bar/ui/ProfileBar.tsx";
 import { useUser } from "@modules/users/model/user.queries.ts";
 import { useParams } from "react-router";
@@ -65,7 +65,7 @@ export const ProfilePage: FC = () => {
             <UISwitcher
                 variants={variantsEntities}
                 checked={entityChoice}
-                onChange={() => setEntityChoice}
+                onChange={(value) => setEntityChoice(value as tEntityChoice)}
             />
         </main>
     );

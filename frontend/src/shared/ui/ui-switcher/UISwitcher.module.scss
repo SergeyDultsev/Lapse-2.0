@@ -3,7 +3,6 @@
 
   display: inline-flex;
   background-color: var(--bg-secondary);
-  padding: 4px;
   border-radius: var(--border-radius-medium);
 
   &__input {
@@ -21,6 +20,13 @@
       outline: 2px solid #228be6;
       outline-offset: 2px;
     }
+  }
+
+  &__item {
+    display: inline-flex;
+    background-color: var(--bg-secondary);
+    padding: 4px;
+    border-radius: var(--border-radius-medium);
   }
 
   &__label {
