@@ -1,4 +1,4 @@
-import { type FC, useState} from "react";
+import { type FC, useMemo, useState} from "react";
 import { ProfileBar } from "@components/profile-bar/ui/ProfileBar.tsx";
 import { useUser } from "@modules/users/model/user.queries.ts";
 import { useParams } from "react-router";
@@ -17,17 +17,43 @@ export const ProfilePage: FC = () => {
         isError
     } = useUser(userId ?? '');
 
-    const variantsEntities = [
-        {
-            name: 'entity', label: 'Посты', value: 'posts',
-        },
-        {
-            name: 'entity', label: 'Подписчики', value: 'followers',
-        },
-        {
-            name: 'entity', label: 'Подписки', value: 'subscribe',
-        }
-    ];
+    const variantsEntities = useMemo(() => {
+        if (!user) return [
+            {
+                name: 'entity',
+                label: `0 Постов`,
+                value: 'posts',
+            },
+            {
+                name: 'entity',
+                label: `0 Подписчиков`,
+                value: 'followers',
+            },
+            {
+                name: 'entity',
+                label: `0 Подписок`,
+                value: 'subscribe',
+            },
+        ];
+
+        return [
+            {
+                name: 'entity',
+                label: `${user.meta.countPosts} Поста`,
+                value: 'posts',
+            },
+            {
+                name: 'entity',
+                label: `${user.meta.countFollowers} Подписчик`,
+                value: 'followers',
+            },
+            {
+                name: 'entity',
+                label: `${user.meta.countSubscriptions} Подписки`,
+                value: 'subscribe',
+            },
+        ];
+    }, [user]);
 
     return (
         <main className={'main'}>
