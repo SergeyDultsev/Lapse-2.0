@@ -19,7 +19,7 @@
 
   &__description {
     font-size: 14px;
-    color: var(--text-primary);;
+    color: var(--text-primary);
   }
 
   &__link {
@@ -32,8 +32,6 @@
   &__footer {
     width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
     gap: 10px;
   }
 }

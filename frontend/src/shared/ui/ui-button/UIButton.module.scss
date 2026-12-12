@@ -46,15 +46,12 @@
   }
 
   &__secondary {
-    color: #FFFFFF;
-    background: none;
-    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    background: #FFFFFF;
 
     &:hover {
       cursor: pointer;
-      color: var(--accent-muted);
-      border: 1px solid var(--accent-muted);
-      transition: all .2s ease-in-out;
+      box-shadow: 1px 0 5px var(--accent-primary);
     }
 
     &__disabled {

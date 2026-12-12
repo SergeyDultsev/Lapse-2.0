@@ -57,7 +57,7 @@ export const EditUserForm: FC = () => {
 
             <div className={styles['edit-form__footer']}>
                 <UIButton
-                    size={'lg'}
+                    size={'md'}
                     variant={'primary'}
                     type="submit"
                 >
@@ -65,8 +65,8 @@ export const EditUserForm: FC = () => {
                 </UIButton>
 
                 <UIButton
-                    size={'lg'}
-                    variant={'primary'}
+                    size={'md'}
+                    variant={'secondary'}
                     type="submit"
                 >
                     Очистить

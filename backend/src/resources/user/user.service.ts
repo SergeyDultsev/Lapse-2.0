@@ -122,6 +122,8 @@ export class UserService {
       where: { userId },
     });
 
+    await this.userRepository.update({ userId }, { refreshTokenHash: null });
+
     if (!user) {
       throw new HttpException('User not found.', HttpStatus.NOT_FOUND);
     }

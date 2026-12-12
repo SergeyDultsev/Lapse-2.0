@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type tButtonVariant = 'primary' | 'danger' | 'success';
+export type tButtonVariant = 'primary' | 'secondary' | 'danger' | 'success';
 export type tButtonType = 'button' | 'submit' | 'reset';
 export type tButtonSize = 'sm' | 'md' | 'lg';
 

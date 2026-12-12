@@ -1,21 +1,21 @@
 import type { FC } from "react";
 import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
 import { createSettingsBarItems } from "@/pages/settings-page/config/settings.config.ts";
-import { useUser } from "@modules/users/hooks/useUser.ts";
-
-import styles from './SettingsPage.module.scss'
 import { useModal } from "@app/providers/ModalProvider.tsx";
-import { EditUserModal } from "@modules/users/ui/edit-user-modal/editUserModal.tsx";
+import { EditUserModal } from "@modules/users/ui/edit-user-modal/EditUserModal.tsx";
+import { DeleteUserModal } from "@modules/users/ui/delete-user-form/DeleteUserModal.tsx";
+
+import styles from './SettingsPage.module.scss';
 
 export const SettingsPage: FC = () => {
-    const { deleteUser } = useUser();
     const modal = useModal();
 
     const openEditUserModal = () => modal?.openModal(<EditUserModal />)
+    const openDeleteUserModal = () => modal?.openModal(<DeleteUserModal />)
 
     const settingItems = createSettingsBarItems({
-        deleteUser,
         openEditUserModal,
+        openDeleteUserModal,
     });
 
     return (

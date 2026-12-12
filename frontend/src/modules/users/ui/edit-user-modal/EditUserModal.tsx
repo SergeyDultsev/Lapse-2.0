@@ -1,7 +1,7 @@
 'use client';
 
 import type { FC } from "react";
-import { EditUserForm } from "@modules/users/ui/edit-user-form/editUserForm.tsx";
+import { EditUserForm } from "@modules/users/ui/edit-user-form/EditUserForm.tsx";
 import classNames from "classnames";
 
 import styles from './EditUserModal.module.scss';

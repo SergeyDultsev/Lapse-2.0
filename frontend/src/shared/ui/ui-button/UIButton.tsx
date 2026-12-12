@@ -1,7 +1,8 @@
 import type { FC } from 'react';
 import classNames from 'classnames';
-import styles from './UIButton.module.scss';
 import type { IButtonProps } from "@shared/ui/ui-button/interfaces/IButton.ts";
+
+import styles from './UIButton.module.scss';
 
 export const UIButton: FC<IButtonProps > = (
     {
