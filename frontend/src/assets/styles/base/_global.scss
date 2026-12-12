@@ -1,6 +1,7 @@
 @use '../abstracts/tokens' as *;
 @use 'reset';
 @use 'fonts';
+@use 'modal';
 
 :root {
   /* background */
@@ -92,30 +93,4 @@ html, body {
   margin: 0 auto;
   width: 100%;
   max-width: 670px;
-}
-
-.modal-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: var(--z-modal);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100vh;
-  background-color: var(--color-modal-overlay);
-}
-
-.modal-content {
-  background-color: var(--color-bg);
-  border-radius: var(--radius-md);
-  position: relative;
-  padding: 20px;
-}
-
-.modal-block {
-  background-color: var(--bg-secondary);
-  border-radius: var(--border-radius-medium);
-  border: 1px solid var(--border-default);
 }

@@ -1,0 +1,39 @@
+.ui-switcher {
+  $root: &;
+
+  display: inline-flex;
+  background-color: var(--bg-secondary);
+  padding: 4px;
+  border-radius: var(--border-radius-medium);
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+
+    &:checked + #{$root}__label {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    &:focus-visible + #{$root}__label {
+      outline: 2px solid #228be6;
+      outline-offset: 2px;
+    }
+  }
+
+  &__label {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: var(--border-radius-small);
+    transition: all 0.2s ease;
+    user-select: none;
+
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+}
