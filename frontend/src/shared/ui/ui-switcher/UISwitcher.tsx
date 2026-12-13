@@ -2,14 +2,14 @@ import  { type FC, useId} from "react";
 
 import styles from './UISwitcher.module.scss';
 
-interface IVariant {
+export interface IVariantSwitcher {
     name: string;
     label: string;
     value: string;
 }
 
 interface IUISwitcherProps {
-    variants: IVariant[];
+    variants: IVariantSwitcher[];
     checked: string;
     onChange: (value: string) => void;
 }

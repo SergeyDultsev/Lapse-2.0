@@ -2,13 +2,7 @@ import { createContext, type FC, type ReactNode, useContext, useEffect, useState
 
 const THEME_STORAGE_KEY = 'theme-storage';
 
-type tTheme = 'light' | 'dark' | 'system';
-
-export const themeNames: Record<tTheme, string> = {
-    light: 'Светлая',
-    dark: 'Темная',
-    system: 'Системная',
-} as const;
+export type tTheme = 'light' | 'dark' | 'system';
 
 type tThemeContextValue = {
     theme: tTheme;
@@ -59,12 +53,11 @@ export const ThemeProvider: FC = ({ children }: { children: ReactNode }) => {
 
         localStorage.setItem(THEME_STORAGE_KEY, theme);
 
-        if (theme === 'system') {
-            document.documentElement.removeAttribute('data-theme');
-            return;
-        }
+        const appliedTheme = theme === 'system'
+            ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : theme;
 
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', appliedTheme);
     }, [theme, isMounted]);
 
     return (

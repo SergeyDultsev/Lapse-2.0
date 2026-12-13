@@ -1,4 +1,5 @@
 import type { tButtonSize, tButtonType, tButtonVariant } from '@shared/ui/ui-button/interfaces/IButton.ts';
+import type { IVariantSwitcher } from "@shared/ui/ui-switcher/UISwitcher.tsx";
 
 export interface SettingsItem {
     id: 'about' | 'theme' | 'delete';
@@ -8,6 +9,7 @@ export interface SettingsItem {
     buttonSize?: tButtonSize;
     buttonVariant?: tButtonVariant;
     buttonType?: tButtonType;
+    variantSwitcher?: IVariantSwitcher[];
     onClick?: () => void;
 }
 
@@ -33,10 +35,23 @@ export const createSettingsBarItems = (
         id: 'theme',
         title: 'Тема сайта',
         description: 'Как сайт выглядит на вашем устройстве',
-        buttonText: 'Тема',
-        buttonSize: 'sm',
-        buttonVariant: 'primary',
-        buttonType: 'button',
+        variantSwitcher: [
+            {
+                name: 'theme',
+                label: `Светлая`,
+                value: 'light',
+            },
+            {
+                name: 'theme',
+                label: `Темная`,
+                value: 'dark',
+            },
+            {
+                name: 'theme',
+                label: `Системная`,
+                value: 'system',
+            },
+        ],
     },
     {
         id: 'delete',

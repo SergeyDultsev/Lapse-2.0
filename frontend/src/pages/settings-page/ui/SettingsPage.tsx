@@ -4,11 +4,14 @@ import { createSettingsBarItems } from "@/pages/settings-page/config/settings.co
 import { useModal } from "@app/providers/ModalProvider.tsx";
 import { EditUserModal } from "@modules/users/ui/edit-user-modal/EditUserModal.tsx";
 import { DeleteUserModal } from "@modules/users/ui/delete-user-form/DeleteUserModal.tsx";
+import { UISwitcher } from "@shared/ui/ui-switcher/UISwitcher.tsx";
+import { type tTheme, useTheme } from "@app/providers/ThemeProvider.tsx";
 
 import styles from './SettingsPage.module.scss';
 
 export const SettingsPage: FC = () => {
     const modal = useModal();
+    const { theme, setTheme } = useTheme();
 
     const openEditUserModal = () => modal?.openModal(<EditUserModal />)
     const openDeleteUserModal = () => modal?.openModal(<DeleteUserModal />)
@@ -38,14 +41,26 @@ export const SettingsPage: FC = () => {
                                     {item.description}
                                 </p>
                             </div>
-                            <UIButton
-                                variant={item.buttonVariant}
-                                type={item.buttonType}
-                                size={item.buttonSize}
-                                onClick={item.onClick}
-                            >
-                                {item.buttonText}
-                            </UIButton>
+
+                            {item.buttonType && (
+                                <UIButton
+                                    variant={item.buttonVariant}
+                                    type={item.buttonType}
+                                    size={item.buttonSize}
+                                    onClick={item.onClick}
+                                >
+                                    {item.buttonText}
+                                </UIButton>
+                            )}
+
+                            {item.variantSwitcher && (
+                                <UISwitcher
+                                    variants={item.variantSwitcher}
+                                    checked={theme}
+                                    onChange={(value) => setTheme(value as tTheme)}
+                                >
+                                </UISwitcher>
+                            )}
                         </div>
                     ))}
                 </div>
