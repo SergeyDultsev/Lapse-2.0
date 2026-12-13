@@ -1,7 +1,8 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 import { userKeys } from './user.key';
 import { useUserApi } from "@modules/users/api/useUserApi.ts";
 import { useNavigate } from "react-router";
+import {authKey} from "@modules/auth/model/auth.key.ts";
 
 export const useUser = (id: string) => {
     const { getUserById } = useUserApi();
@@ -32,6 +33,21 @@ export const useUsersSearch = (query?: string) => {
         queryFn: ({ signal }) => getSearch(normalizedQuery, signal),
         enabled: Boolean(normalizedQuery),
     });
+};
+
+export const useEditDelete = () => {
+    const queryClient = useQueryClient();
+
+    const { editUser } = useUserApi();
+
+    return useMutation({
+        mutationFn: editUser,
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: authKey.me(),
+            });
+        },
+    })
 };
 
 export const useUserDelete = () => {

@@ -17,6 +17,15 @@ export const useUserApi = () => {
         return await apiFetch<IUser>(`/users?${params.toString()}`, { method: 'GET', signal });
     }
 
+    const editUser = async (data: {
+        username: string,
+        email: string,
+        password: string,
+        repeatPassword: string,
+    }) => {
+        await apiFetch<IUser>(`/users/update`, { method: 'PATCH', body: data });
+    }
+
     const deleteUser = async () =>
         await apiFetch<IUser>(`/users/delete`, { method: 'DELETE' });
 
@@ -24,6 +33,7 @@ export const useUserApi = () => {
         getUserById,
         getRecommendation,
         getSearch,
+        editUser,
         deleteUser,
     }
 }
