@@ -2,17 +2,14 @@ import type { FC } from "react";
 import classNames from "classnames";
 import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
 import { useUser } from "@modules/users/hooks/useUser.ts";
-import { useModal } from "@app/providers/ModalProvider.tsx";
-
+import { useModal } from "@app/providers/Modal";
 import styles from "./DeleteUserModal.module.scss";
 
 export const DeleteUserModal: FC = () => {
     const { deleteUser } = useUser();
-    const modal = useModal();
+    const { closeModal } = useModal();
 
     const handleDelete = () => deleteUser();
-
-    const closeModal = () => modal?.closeModal();
 
     return (
         <div

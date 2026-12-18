@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { createNavBarItems } from "@components/nav-bar/config/navbar.config.tsx";
 import { UINavItem } from "@shared/ui/ui-nav-item/UINavItem.tsx";
 import { useMe } from "@modules/auth/model/auth.queries.ts";
-import { useModal } from "@app/providers/ModalProvider.tsx";
+import { useModal } from "@app/providers/Modal";
 import { useTheme } from "@app/providers/ThemeProvider.tsx";
 import { AuthModal } from "@modules/auth/ui/auth-modal/AuthModal.tsx";
 import { useAuth } from "@modules/auth/hooks/useAuth.ts";
@@ -14,10 +14,10 @@ export const NavBar: FC = () => {
     const { data: me } = useMe();
     const { logout } = useAuth();
 
-    const modal = useModal();
+    const { openModal } = useModal();
     const { toggleTheme } = useTheme();
 
-    const openAuthModal = () => {modal?.openModal(<AuthModal mode={'register'} />)}
+    const openAuthModal = () => {openModal(<AuthModal mode={'register'} />)}
 
 
     const items = createNavBarItems(

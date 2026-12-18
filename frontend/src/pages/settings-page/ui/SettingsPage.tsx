@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
 import { createSettingsBarItems } from "@/pages/settings-page/config/settings.config.ts";
-import { useModal } from "@app/providers/ModalProvider.tsx";
+import { useModal } from "@app/providers/Modal";
 import { EditUserModal } from "@modules/users/ui/edit-user-modal/EditUserModal.tsx";
 import { DeleteUserModal } from "@modules/users/ui/delete-user-form/DeleteUserModal.tsx";
 import { UISwitcher } from "@shared/ui/ui-switcher/UISwitcher.tsx";
@@ -10,11 +10,11 @@ import { type tTheme, useTheme } from "@app/providers/ThemeProvider.tsx";
 import styles from './SettingsPage.module.scss';
 
 export const SettingsPage: FC = () => {
-    const modal = useModal();
+    const { openModal } = useModal();
     const { theme, setTheme } = useTheme();
 
-    const openEditUserModal = () => modal?.openModal(<EditUserModal />)
-    const openDeleteUserModal = () => modal?.openModal(<DeleteUserModal />)
+    const openEditUserModal = () => openModal(<EditUserModal />)
+    const openDeleteUserModal = () => openModal(<DeleteUserModal />)
 
     const settingItems = createSettingsBarItems({
         openEditUserModal,

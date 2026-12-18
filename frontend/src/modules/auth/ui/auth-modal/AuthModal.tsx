@@ -3,13 +3,12 @@ import type { FC } from "react";
 import { AuthForm } from "@modules/auth/ui/auth-form/AuthForm.tsx";
 import type { tCredentialsForm } from "@modules/auth/config/auth.config.ts";
 import classNames from "classnames";
-import { useModal } from "@app/providers/ModalProvider.tsx";
+import { useModal } from "@app/providers/Modal";
 
 import styles from "./AuthModal.module.scss";
 
 export const AuthModal: FC<{ mode: tCredentialsForm }> = ({ mode }) => {
-    const modal = useModal();
-    const closeModal = () => modal?.closeModal();
+    const { closeModal } = useModal();
 
     return (
         <div

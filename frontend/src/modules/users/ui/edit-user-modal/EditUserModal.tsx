@@ -1,13 +1,12 @@
 import type { FC } from "react";
 import { EditUserForm } from "@modules/users/ui/edit-user-form/EditUserForm.tsx";
 import classNames from "classnames";
-import { useModal } from "@app/providers/ModalProvider.tsx";
+import { useModal } from "@/app/providers/Modal/useModal.ts";
 
 import styles from './EditUserModal.module.scss';
 
 export const EditUserModal: FC = () => {
-    const modal = useModal();
-    const closeModal = () => modal?.closeModal();
+    const { closeModal } = useModal();
 
     return (
         <div
